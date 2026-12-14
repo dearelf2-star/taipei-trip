@@ -24,7 +24,22 @@ h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:6px 0 6px;font-weight:
 #st{font-size:13px;opacity:.75;margin-top:2px}
 .dday{background:#fff;color:var(--red);border-radius:18px;padding:10px 14px;text-align:center;font-weight:800;font-size:26px;line-height:1.1}
 .dday small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
-.gear{grid-column:1/-1;justify-self:end;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer}
+.tools{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fsz{display:flex;background:rgba(255,255,255,.16);border-radius:12px;padding:3px;gap:2px;align-items:center}
+.fsz span{font-size:13px;font-weight:650;padding:0 6px 0 8px}
+.fsz button{border:0;background:none;color:#fff;border-radius:9px;min-width:44px;min-height:40px;font-weight:800;cursor:pointer}
+.fsz button[aria-pressed=true]{background:#fff;color:var(--red)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:10px 0 6px}
+.fl .ap{background:var(--red2);border-radius:14px;padding:10px 12px}
+.fl .ap:last-child{text-align:right;background:var(--jade2)}
+.fl .t{font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.fl .n{font-weight:700}
+.fl .term{display:inline-block;margin-top:4px;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 8px;font-size:14px;font-weight:800}
+.bk{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14px;color:var(--sub)}
+.bk b{color:var(--ink);font-size:15px}
+.bk .no{color:var(--sub);font-weight:600}
+.fl .ar{font-size:22px;color:var(--sub)}
+.gear{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer}
 .sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
 main{max-width:760px;margin:-8px auto 0;padding:0 14px;position:relative}
 h2{font-size:21px;margin:26px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;letter-spacing:-.02em}
@@ -83,7 +98,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px
 <body>
 <header>
 <div class="hw">
-<button class="gear" type="button" data-act="settings">여행 설정</button>
+<div class="tools"><div class="fsz" role="group" aria-label="글자 크기"><span>글자</span><button type="button" data-fs="1" style="font-size:14px">가</button><button type="button" data-fs="1.15" style="font-size:17px">가</button><button type="button" data-fs="1.3" style="font-size:20px">가</button></div><button class="gear" type="button" data-act="settings">여행 설정</button></div>
 <div><h1 id="ttl">타이베이 가족여행</h1><div id="dates">날짜를 정해 주세요</div><div id="st">불러오는 중…</div></div>
 <div class="dday" id="dday" hidden></div>
 </div>
@@ -245,7 +260,7 @@ function vHome(){
    <div class="card"><div class="ds">지금까지 쓴 돈</div><div class="big">${won(t.total)}</div><div class="ds">1인 평균 ${won(t.total/Math.max(1,info.people.length))}</div><a class="lk" href="#money">경비 보기</a></div>
   </div>
   <h2>항공 · 숙소</h2>
-  <div class="card">${f.length?f.map(x=>`<div class="ds"><span class="tag r">항공</span>${esc(x.date||'')} ${esc(x.no||'')} ${esc(x.from||'')} ${esc(x.dep||'')} → ${esc(x.to||'')} ${esc(x.arr||'')}</div>`).join(''):''}${h.length?h.map(x=>`<div class="ds"><span class="tag">숙소</span>${esc(x.name)} · 체크인 ${esc(x.cin||'')}</div>`).join(''):''}${!f.length&&!h.length?'<div class="empty" style="padding:10px">예약 탭에서 항공편과 숙소를 넣어 보세요</div>':''}</div>
+  <div class="card">${f.length?f.map(x=>`<div class="ds"><span class="tag r">항공</span>${esc(x.date||'')} ${esc(x.no||'')} <b>${esc(x.dep||'')}</b> ${esc(x.from||'')}${x.depTerm?' '+esc(x.depTerm):''} → <b>${esc(x.arr||'')}</b> ${esc(x.to||'')}${x.arrTerm?' '+esc(x.arrTerm):''}</div>`).join(''):''}${h.length?h.map(x=>`<div class="ds"><span class="tag">숙소</span>${esc(x.name)} · 체크인 ${esc(x.cin||'')}</div>`).join(''):''}${!f.length&&!h.length?'<div class="empty" style="padding:10px">예약 탭에서 항공편과 숙소를 넣어 보세요</div>':''}</div>
   <h2>긴급 연락처</h2>
   <div class="card"><div class="ds">경찰 <b>110</b> · 화재·구급 <b>119</b> (대만)</div><div class="ds">외교부 영사콜센터 <b>+82-2-3210-0404</b> (24시간)</div><a class="lk" href="https://www.mofa.go.kr/tw-ko/index.do" target="_blank" rel="noopener">주타이베이 한국대표부 홈페이지</a></div>`;
 }
@@ -262,12 +277,14 @@ function vPlan(){
   <p class="note">처음 넣어 둔 일정은 첫 여행 가족에게 많이 가는 코스로 짠 예시예요. 자유롭게 고치거나 지우세요.</p>`;
 }
 function routeUrl(l){const p=l.filter(s=>s.place).map(s=>s.place).slice(0,10);if(p.length<2)return gmap(p[0]||'Taipei');return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(p[0])+'&destination='+encodeURIComponent(p[p.length-1])+(p.length>2?'&waypoints='+encodeURIComponent(p.slice(1,-1).join('|')):'')+'&travelmode=transit'}
+const bk=x=>`<div class="bk"><span>예약한 곳 ${x.platform?`<b>${esc(x.platform)}</b>`:'<span class="no">미입력</span>'}</span><span>예약번호 ${x.ref?`<b>${esc(x.ref)}</b>`:'<span class="no">미입력</span>'}</span>${x.seat?`<span>좌석 <b>${esc(x.seat)}</b></span>`:''}</div>`;
 function vBook(){
   const f=of('flight').sort((a,b)=>(a.date||'').localeCompare(b.date||'')),h=of('hotel');
   return `<h2>항공편<button class="add" type="button" data-new="flight">추가</button></h2>
-  ${f.length?f.map(x=>`<div class="card"><div class="dayh"><b>${esc(x.airline||'')} ${esc(x.no||'편명 미입력')}</b><button class="ic" type="button" data-edit="${esc(x.id)}">수정</button></div><div class="big" style="font-size:22px">${esc(x.from||'출발지')} ${esc(x.dep||'')} → ${esc(x.to||'도착지')} ${esc(x.arr||'')}</div><div class="ds">${esc(x.date||'날짜 미정')}${x.ref?' · 예약번호 '+esc(x.ref):''}${x.seat?' · 좌석 '+esc(x.seat):''}</div>${x.memo?`<div class="ds">${esc(x.memo)}</div>`:''}${linkBtns(x)}</div>`).join(''):'<div class="card empty">항공편을 추가해 보세요</div>'}
+  ${f.length?f.map(x=>`<div class="card"><div class="dayh"><b>${x.date&&pd(x.date)?esc(fmtD(pd(x.date))):'날짜 미정'} · ${esc(x.airline||'')} ${esc(x.no||'편명 미입력')}</b><button class="ic" type="button" data-edit="${esc(x.id)}">수정</button></div><div class="fl"><div class="ap"><div class="ds">출발</div><div class="t">${esc(x.dep||'--:--')}</div><div class="n">${esc(x.from||'출발지')}</div>${x.depTerm?`<span class="term">${esc(x.depTerm)}</span>`:''}</div><div class="ar">→</div><div class="ap"><div class="ds">도착 (현지)</div><div class="t">${esc(x.arr||'--:--')}</div><div class="n">${esc(x.to||'도착지')}</div>${x.arrTerm?`<span class="term">${esc(x.arrTerm)}</span>`:''}</div></div>${bk(x)}${x.memo?`<div class="ds">${esc(x.memo)}</div>`:''}${linkBtns(x)}</div>`).join(''):'<div class="card empty">항공편을 추가해 보세요</div>'}
   <h2>숙소<button class="add" type="button" data-new="hotel">추가</button></h2>
-  ${h.length?h.map(x=>`<div class="card"><div class="dayh"><b>${esc(x.name)}</b><button class="ic" type="button" data-edit="${esc(x.id)}">수정</button></div><div class="ds">체크인 ${esc(x.cin||'-')} · 체크아웃 ${esc(x.cout||'-')}${x.ref?' · 예약번호 '+esc(x.ref):''}</div>${x.addr?`<div class="ds">${esc(x.addr)}</div>`:''}${x.memo?`<div class="ds">${esc(x.memo)}</div>`:''}${linkBtns({...x,place:x.addr||x.name})}</div>`).join(''):'<div class="card empty">숙소를 추가해 보세요</div>'}`;
+  ${h.length?h.map(x=>`<div class="card"><div class="dayh"><b>${esc(x.name)}</b><button class="ic" type="button" data-edit="${esc(x.id)}">수정</button></div><div class="ds">체크인 ${esc(x.cin||'-')} · 체크아웃 ${esc(x.cout||'-')}</div>${bk(x)}${x.addr?`<div class="ds">${esc(x.addr)}</div>`:''}${x.memo?`<div class="ds">${esc(x.memo)}</div>`:''}${linkBtns({...x,place:x.addr||x.name})}</div>`).join(''):'<div class="card empty">숙소를 추가해 보세요</div>'}
+  <p class="note">"수정"을 눌러 예약한 곳과 예약번호를 넣을 수 있어요. 링크를 아는 사람은 누구나 볼 수 있으니 여권번호, 카드번호, 비밀번호는 넣지 마세요.</p>`;
 }
 function vPlace(){
   const l=of('place').sort((a,b)=>(a.cat||'').localeCompare(b.cat||'')||a.ts-b.ts);
@@ -323,8 +340,8 @@ const dayOpts=()=>[['','날짜 미정'],...Array.from({length:nDays()},(_,i)=>[S
 const F={
 sched:{t:'일정',f:[['day','날짜','sel',dayOpts],['time','시간','time'],['title','할 일','text','예: 지우펀 야경'],['cat','분류','sel',()=>CATS.sched.map(c=>[c,c])],['place','장소 (구글맵 검색어)','text','예: Jiufen Old Street'],['desc','메모','area'],['link','참고 링크 (선택)','url']]},
 place:{t:'장소',f:[['name','이름','text','예: 스린 야시장'],['cat','분류','sel',()=>CATS.place.map(c=>[c,c])],['q','구글맵 검색어 (비우면 이름으로)','text'],['memo','메모','area'],['link','참고 링크 (블로그 등)','url']]},
-flight:{t:'항공편',f:[['airline','항공사','text','예: 대한항공'],['no','편명','text','예: KE185'],['date','날짜','date'],['from','출발 공항','text','예: 인천'],['dep','출발 시각','time'],['to','도착 공항','text','예: 타오위안'],['arr','도착 시각 (현지)','time'],['ref','예약번호','text'],['seat','좌석','text'],['memo','메모','area'],['link','예약 페이지 링크','url']]},
-hotel:{t:'숙소',f:[['name','숙소 이름','text'],['cin','체크인','date'],['cout','체크아웃','date'],['addr','주소','text'],['ref','예약번호','text'],['memo','메모','area','예: 체크인 15시, 짐 보관 가능'],['link','예약 페이지 링크','url']]},
+flight:{t:'항공편',f:[['airline','항공사','text','예: 대한항공'],['no','편명','text','예: KE185'],['date','날짜','date'],['from','출발 공항','text','예: 서울 김포(GMP)'],['depTerm','출발 터미널','text','예: 국제선 터미널'],['dep','출발 시각','time'],['to','도착 공항','text','예: 타이베이 송산(TSA)'],['arrTerm','도착 터미널','text','예: 제1터미널'],['arr','도착 시각 (현지)','time'],['platform','예약한 곳 (사이트·앱)','text','예: 트립닷컴, 티웨이 앱'],['ref','예약번호','text'],['seat','좌석','text'],['memo','메모','area'],['link','예약 페이지 링크','url']]},
+hotel:{t:'숙소',f:[['name','숙소 이름','text'],['cin','체크인','date'],['cout','체크아웃','date'],['addr','주소','text'],['platform','예약한 곳 (사이트·앱)','text','예: 아고다, 트립닷컴'],['ref','예약번호','text'],['memo','메모','area','예: 체크인 15시, 짐 보관 가능'],['link','예약 페이지 링크','url']]},
 exp:{t:'지출',f:[['title','내용','text','예: 지우펀 택시투어'],['amt','금액','num'],['cur','통화','sel',()=>[['TWD','TWD (대만 달러)'],['KRW','KRW (원)']]],['cat','분류','sel',()=>CATS.exp.map(c=>[c,c])],['day','날짜','sel',dayOpts],['payer','결제한 사람','sel',()=>info.people.map(p=>[p,p])],['split','나눌 사람','people']]},
 check:{t:'체크 항목',f:[['text','내용','text','예: 보조배터리'],['g','분류','sel',()=>[['출발 전 할 일','출발 전 할 일'],['준비물','준비물'],['기타','기타']]],['who','담당','sel',()=>[['','정하지 않음'],...info.people.map(p=>[p,p])]],['link','관련 링크 (선택)','url']]}
 };
@@ -395,6 +412,11 @@ document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.datas
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 window.addEventListener('hashchange',go);
 
+/* ---------- font size (this device only) ---------- */
+const FSK='tpe-fs';
+function setFs(v){v=+v||1;document.body.style.zoom=v;document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fs===v)));try{localStorage.setItem(FSK,String(v))}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b)setFs(b.dataset.fs)});
+{let v=1;try{v=+localStorage.getItem(FSK)||1}catch(e){}setFs(v)}
 /* ---------- start ---------- */
 async function doImport(){
   try{
